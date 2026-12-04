@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rishi Dhama — Software Development Engineer</title>
+    <meta
+      name="description"
+      content="Rishi Dhama — Software Development Engineer building full-stack web applications with React.js, Node.js, Express, MongoDB, and C++."
+    />
+    <meta name="theme-color" content="#0a0a0c" id="themeColorMeta" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('portfolio_theme_v6');
+        document.documentElement.setAttribute('data-theme', saved || 'dark');
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Rishi Dhama</span>
+        </a>
+
+        <nav class="nav" id="primaryNav" aria-label="Primary">
+          <a href="#work">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#background">Background</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="cmd-pill" id="cmdTrigger" aria-label="Open quick jump menu" title="Quick Jump (Ctrl+K)">
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <a
+            class="btn-nav magnetic"
+            href="https://drive.google.com/file/d/1eEFzbAiEMDn8FFcoaCx6jiRzjz9UG2Tx/view?usp=drive_link"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Resume ↗
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Toggle color theme"
+            title="Toggle theme"
+          >
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="primaryNav"
+            aria-label="Open menu"
+          >
+            <svg class="icon-menu" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icon-close" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Full-Viewport Architectural Hero + Fanned 3D App Stack -->
+      <section class="hero" id="top">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="container hero-frame">
+          <span class="crosshair ch-tl" aria-hidden="true">+</span>
+          <span class="crosshair ch-tr" aria-hidden="true">+</span>
+
+          <div class="hero-meta-strip">
+            <span class="mono status-inline">
+              <i class="status-pulse" aria-hidden="true"></i>
+              SOFTWARE DEVELOPMENT ENGINEER · FULL-STACK
+            </span>
+            <span class="mono" id="localClock">NOIDA · IST</span>
+          </div>
+
+          <div class="hero-split">
+            <div class="hero-left">
+              <h1 class="hero-headline">
+                Building full-stack web apps <span class="headline-muted">from backend to UI.</span>
+              </h1>
+
+              <p class="hero-lead">
+                Hi, I'm <strong>Rishi Dhama</strong> — a Computer Science graduate working with
+                <strong>React.js</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>,
+                and <strong>MongoDB</strong>, with a solid foundation in <strong>C++</strong> and
+                Data Structures &amp; Algorithms.
+              </p>
+
+              <div class="hero-actions">
+                <a
+                  class="btn btn-primary magnetic"
+                  href="https://drive.google.com/file/d/1eEFzbAiEMDn8FFcoaCx6jiRzjz9UG2Tx/view?usp=drive_link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>View Resume</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+                <a class="btn btn-outline" href="#work">View Projects ↓</a>
+                <button type="button" class="btn btn-ghost copy-trigger" data-copy-email="rishidhama26@gmail.com">
+                  <span class="copy-label">rishidhama26@gmail.com</span>
+                </button>
+              </div>
+
+              <div class="hero-socials">
+                <a href="https://github.com/rishidhama" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/rishi-dhama" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                <a href="tel:+917454858404">+91-7454858404</a>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Fanned Showcase Stack -->
+            <div class="hero-stack-col" aria-label="Featured applications interactive stack">
+              <div class="stack-stage" id="stackStage">
+                <div class="fanned-card" data-stack-card="0" data-pos="0">
+                  <div class="bezel-bar">
+                    <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="bezel-url mono">securevault-rishidhama.vercel.app</span>
+                    <a class="bezel-open mono" href="https://securevault-rishidhama.vercel.app/" target="_blank" rel="noreferrer">Open ↗</a>
+                  </div>
+                  <div class="fanned-img">
+                    <img src="./assets/securevault.png" alt="SecureVault interface preview" />
+                  </div>
+                </div>
+
+                <div class="fanned-card" data-stack-card="1" data-pos="1">
+                  <div class="bezel-bar">
+                    <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="bezel-url mono">focusflow-rishidhama.vercel.app</span>
+                    <a class="bezel-open mono" href="https://focusflow-rishidhama.vercel.app/" target="_blank" rel="noreferrer">Open ↗</a>
+                  </div>
+                  <div class="fanned-img">
+                    <img src="./assets/focusflow.png" alt="FocusFlow interface preview" />
+                  </div>
+                </div>
+
+                <div class="fanned-card" data-stack-card="2" data-pos="2">
+                  <div class="bezel-bar">
+                    <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="bezel-url mono">algoviz-rishidhama.vercel.app</span>
+                    <a class="bezel-open mono" href="https://algoviz-rishidhama.vercel.app/" target="_blank" rel="noreferrer">Open ↗</a>
+                  </div>
+                  <div class="fanned-img">
+                    <img src="./assets/algoviz.png" alt="AlgoViz interface preview" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-index" role="tablist" aria-label="Select application in stack">
+                <a href="#proj-securevault" class="index-row active" data-stack-pick="0">
+                  <span class="index-num mono">01</span>
+                  <div class="index-main">
+                    <strong>SecureVault</strong>
+                    <span>MERN · WebAuthn · JWT · O(log N) Merkle</span>
+                  </div>
+                  <span class="index-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="#proj-focusflow" class="index-row" data-stack-pick="1">
+                  <span class="index-num mono">02</span>
+                  <div class="index-main">
+                    <strong>FocusFlow</strong>
+                    <span>MERN · JWT Auth · Chart.js Analytics</span>
+                  </div>
+                  <span class="index-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="#proj-algoviz" class="index-row" data-stack-pick="2">
+                  <span class="index-num mono">03</span>
+                  <div class="index-main">
+                    <strong>AlgoViz</strong>
+                    <span>React.js · 20+ Algorithms · Batched Rendering</span>
+                  </div>
+                  <span class="index-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work: Full-Width Alternating Product Showcases -->
+      <section id="work" class="section">
+        <div class="container">
+          <div class="section-top section-top-split">
+            <div>
+              <span class="mono section-eyebrow">01 / WORK</span>
+              <h2>Selected Projects</h2>
+            </div>
+            <p class="section-note">
+              Web apps I've built and deployed. Click any window to enlarge, or open the live site.
+            </p>
+          </div>
+
+          <!-- Project 01: SecureVault -->
+          <article class="showcase" id="proj-securevault">
+            <div class="showcase-media tone-azure spotlight-stage">
+              <div class="window-shell tilt-target">
+                <div class="bezel-bar">
+                  <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="bezel-url mono">securevault-rishidhama.vercel.app</span>
+                  <span class="bezel-tag mono">LIVE</span>
+                </div>
+                <button
+                  type="button"
+                  class="device-frame"
+                  data-lightbox-src="./assets/securevault.png"
+                  data-lightbox-alt="SecureVault — Zero-Knowledge Password Manager"
+                  aria-label="Inspect full SecureVault interface"
+                >
+                  <img
+                    src="./assets/securevault.png"
+                    alt="SecureVault zero-knowledge password manager interface"
+                    loading="eager"
+                  />
+                  <span class="inspect-pill mono" aria-hidden="true">Inspect ↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-header">
+                <span class="mono showcase-num">01 · FULL-STACK</span>
+                <div class="showcase-links">
+                  <a href="https://securevault-rishidhama.vercel.app/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+                  <a href="https://github.com/rishidhama/securevault" target="_blank" rel="noreferrer">Source ↗</a>
+                </div>
+              </div>
+
+              <h3>SecureVault</h3>
+              <p class="showcase-tagline">
+                Zero-Knowledge Password Manager
+              </p>
+
+              <div class="proof-strip mono">
+                <span>O(log N) Merkle</span>
+                <span>&lt; 2 ms API read</span>
+                <span>-95% L2 gas</span>
+              </div>
+
+              <div class="mode-switch" role="tablist" aria-label="SecureVault details">
+                <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-sv-view="overview">
+                  Overview
+                </button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-sv-view="metrics">
+                  Benchmarks
+                </button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-sv-view="stack">
+                  System Flow
+                </button>
+              </div>
+
+              <div class="mode-panel active" data-sv-panel="overview">
+                <ul class="showcase-list">
+                  <li>
+                    Built with <strong>React.js, Node.js, Express.js, MongoDB</strong>, WebAuthn
+                    biometrics, and JWT auth so all encryption happens client-side.
+                  </li>
+                  <li>
+                    Reduced incremental Merkle tree updates from <code>O(N)</code> to <code>O(log N)</code>,
+                    tested on vaults with <strong>5,000+ credentials</strong>.
+                  </li>
+                  <li>
+                    Cut gas cost by <strong>95%</strong> and amortized latency by <strong>94.96%</strong> using
+                    batch anchoring on <strong>Arbitrum L2</strong>, with sub-2 ms paginated API reads.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mode-panel" data-sv-panel="metrics">
+                <div class="metrics-grid">
+                  <div class="metric-tile">
+                    <strong class="mono">&lt; 2 ms</strong>
+                    <span>Median paginated API read latency</span>
+                  </div>
+                  <div class="metric-tile">
+                    <strong class="mono">0.10 ms</strong>
+                    <span>95th percentile incremental Merkle update</span>
+                  </div>
+                  <div class="metric-tile">
+                    <strong class="mono">95%</strong>
+                    <span>Gas cost reduction on Arbitrum L2</span>
+                  </div>
+                  <div class="metric-tile">
+                    <strong class="mono">94.96%</strong>
+                    <span>Amortized anchoring latency drop</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mode-panel" data-sv-panel="stack">
+                <ol class="flow-list">
+                  <li><strong>01 · React Client:</strong> Client-side encryption, WebAuthn biometrics, and JWT auth.</li>
+                  <li><strong>02 · Incremental Tree:</strong> Recomputes only O(log N) sibling hashes on updates.</li>
+                  <li><strong>03 · Node + MongoDB:</strong> Paginated REST APIs serving encrypted entries in &lt; 2 ms.</li>
+                  <li><strong>04 · Arbitrum L2:</strong> Hybrid batch root anchoring with Ethereum Sepolia auditability.</li>
+                </ol>
+              </div>
+
+              <div class="pill-row">
+                <span>React.js</span>
+                <span>Tailwind CSS</span>
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>MongoDB</span>
+                <span>WebAuthn</span>
+                <span>JWT</span>
+                <span>Solidity</span>
+                <span>Arbitrum L2</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: FocusFlow -->
+          <article class="showcase showcase-flip" id="proj-focusflow">
+            <div class="showcase-media tone-indigo spotlight-stage">
+              <div class="window-shell tilt-target">
+                <div class="bezel-bar">
+                  <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="bezel-url mono">focusflow-rishidhama.vercel.app</span>
+                  <span class="bezel-tag mono">LIVE</span>
+                </div>
+                <button
+                  type="button"
+                  class="device-frame"
+                  data-lightbox-src="./assets/focusflow.png"
+                  data-lightbox-alt="FocusFlow — Pomodoro-Driven Task Management"
+                  aria-label="Inspect full FocusFlow interface"
+                >
+                  <img
+                    src="./assets/focusflow.png"
+                    alt="FocusFlow Pomodoro timer and productivity analytics interface"
+                    loading="lazy"
+                  />
+                  <span class="inspect-pill mono" aria-hidden="true">Inspect ↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-header">
+                <span class="mono showcase-num">02 · MERN STACK</span>
+                <div class="showcase-links">
+                  <a href="https://focusflow-rishidhama.vercel.app/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+                  <a href="https://github.com/rishidhama/focusflow" target="_blank" rel="noreferrer">Source ↗</a>
+                </div>
+              </div>
+
+              <h3>FocusFlow</h3>
+              <p class="showcase-tagline">
+                Pomodoro Timer &amp; Task Workspace
+              </p>
+
+              <div class="proof-strip mono">
+                <span>JWT Auth</span>
+                <span>MongoDB REST</span>
+                <span>Chart.js Analytics</span>
+              </div>
+
+              <ul class="showcase-list">
+                <li>
+                  Built a study and task app with JWT authentication, configurable Pomodoro timers,
+                  priority task lists, and MongoDB storage.
+                </li>
+                <li>
+                  Added <strong>Chart.js</strong> dashboards to track focus hours, daily consistency,
+                  and task completion trends.
+                </li>
+              </ul>
+
+              <div class="pill-row">
+                <span>React.js</span>
+                <span>Tailwind CSS</span>
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>MongoDB</span>
+                <span>JWT</span>
+                <span>Chart.js</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: AlgoViz -->
+          <article class="showcase" id="proj-algoviz">
+            <div class="showcase-media tone-cobalt spotlight-stage">
+              <div class="window-shell tilt-target">
+                <div class="bezel-bar">
+                  <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="bezel-url mono">algoviz-rishidhama.vercel.app</span>
+                  <span class="bezel-tag mono">LIVE</span>
+                </div>
+                <button
+                  type="button"
+                  class="device-frame"
+                  data-lightbox-src="./assets/algoviz.png"
+                  data-lightbox-alt="AlgoViz — Interactive Algorithm Visualization Platform"
+                  aria-label="Inspect full AlgoViz interface"
+                >
+                  <img
+                    src="./assets/algoviz.png"
+                    alt="AlgoViz interactive algorithm visualizer"
+                    loading="lazy"
+                  />
+                  <span class="inspect-pill mono" aria-hidden="true">Inspect ↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-header">
+                <span class="mono showcase-num">03 · FRONTEND &amp; DSA</span>
+                <div class="showcase-links">
+                  <a href="https://algoviz-rishidhama.vercel.app/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+                  <a href="https://github.com/rishidhama/AlgoViz" target="_blank" rel="noreferrer">Source ↗</a>
+                </div>
+              </div>
+
+              <h3>AlgoViz</h3>
+              <p class="showcase-tagline">
+                Interactive Algorithm Visualizer
+              </p>
+
+              <div class="proof-strip mono">
+                <span>20+ Algorithms</span>
+                <span>5 Categories</span>
+                <span>Batched Renders</span>
+              </div>
+
+              <ul class="showcase-list">
+                <li>
+                  Covers <strong>20+ algorithms</strong> across sorting, searching, graphs, trees, and
+                  dynamic programming with multi-language code views.
+                </li>
+                <li>
+                  Uses React state batching and controlled re-renders so step-by-step animations stay
+                  smooth without lag.
+                </li>
+              </ul>
+
+              <div class="pill-row">
+                <span>React.js</span>
+                <span>Tailwind CSS</span>
+                <span>Algorithms &amp; DSA</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Technical Stack: Ticker + Specification Matrix -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-top section-top-split">
+            <div>
+              <span class="mono section-eyebrow">02 / SKILLS</span>
+              <h2>Skills &amp; Technologies</h2>
+            </div>
+            <p class="section-note">
+              Languages, frameworks, databases, and CS subjects I work with.
+            </p>
+          </div>
+
+          <div class="marquee-wrap" aria-hidden="true">
+            <div class="marquee-track">
+              <span>React.js</span><i>·</i><span>Node.js</span><i>·</i><span>Express.js</span><i>·</i>
+              <span>MongoDB</span><i>·</i><span>MySQL</span><i>·</i><span>C++</span><i>·</i>
+              <span>JavaScript</span><i>·</i><span>Java</span><i>·</i><span>Python</span><i>·</i>
+              <span>Tailwind CSS</span><i>·</i><span>REST APIs</span><i>·</i><span>WebAuthn</span><i>·</i>
+              <span>JWT</span><i>·</i><span>Git &amp; GitHub</span><i>·</i>
+              <span>React.js</span><i>·</i><span>Node.js</span><i>·</i><span>Express.js</span><i>·</i>
+              <span>MongoDB</span><i>·</i><span>MySQL</span><i>·</i><span>C++</span><i>·</i>
+              <span>JavaScript</span><i>·</i><span>Java</span><i>·</i><span>Python</span><i>·</i>
+              <span>Tailwind CSS</span><i>·</i><span>REST APIs</span><i>·</i><span>WebAuthn</span><i>·</i>
+              <span>JWT</span><i>·</i><span>Git &amp; GitHub</span><i>·</i>
+            </div>
+          </div>
+
+          <div class="stack-table">
+            <div class="stack-line">
+              <span class="stack-cat mono">01 · LANGUAGES</span>
+              <div class="stack-tags">
+                <span>C++</span>
+                <span>JavaScript</span>
+                <span>Java</span>
+                <span>C</span>
+                <span>Python</span>
+              </div>
+            </div>
+
+            <div class="stack-line">
+              <span class="stack-cat mono">02 · FRONTEND</span>
+              <div class="stack-tags">
+                <span>React.js</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Tailwind CSS</span>
+              </div>
+            </div>
+
+            <div class="stack-line">
+              <span class="stack-cat mono">03 · BACKEND</span>
+              <div class="stack-tags">
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>RESTful APIs</span>
+              </div>
+            </div>
+
+            <div class="stack-line">
+              <span class="stack-cat mono">04 · DATABASES</span>
+              <div class="stack-tags">
+                <span>MongoDB</span>
+                <span>MySQL</span>
+              </div>
+            </div>
+
+            <div class="stack-line">
+              <span class="stack-cat mono">05 · TOOLS &amp; AUTH</span>
+              <div class="stack-tags">
+                <span>Git</span>
+                <span>GitHub</span>
+                <span>WebAuthn</span>
+                <span>JWT</span>
+                <span>VS Code</span>
+              </div>
+            </div>
+
+            <div class="stack-line">
+              <span class="stack-cat mono">06 · CORE CS</span>
+              <div class="stack-tags">
+                <span>Data Structures &amp; Algorithms</span>
+                <span>Object-Oriented Programming</span>
+                <span>DBMS</span>
+                <span>Operating Systems</span>
+                <span>Computer Networks</span>
+                <span>Software Engineering</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Background: Education + Patents & Publications -->
+      <section id="background" class="section">
+        <div class="container">
+          <div class="section-top">
+            <span class="mono section-eyebrow">03 / BACKGROUND</span>
+            <h2>Education &amp; Publications</h2>
+          </div>
+
+          <div class="bg-columns">
+            <div class="bg-col">
+              <h3 class="col-title mono">EDUCATION</h3>
+              <div class="entry-list">
+                <article class="entry-row">
+                  <div class="entry-top">
+                    <strong class="entry-title">Graphic Era University</strong>
+                    <span class="mono entry-badge">June 2026 · CGPA 8.13/10</span>
+                  </div>
+                  <p>B.Tech in Computer Science &amp; Engineering · Dehradun, Uttarakhand</p>
+                </article>
+
+                <article class="entry-row">
+                  <div class="entry-top">
+                    <strong class="entry-title">Salwan Public School</strong>
+                    <span class="mono entry-badge">2020 · 78.40%</span>
+                  </div>
+                  <p>Class XII, CBSE · Ghaziabad, Uttar Pradesh</p>
+                </article>
+
+                <article class="entry-row">
+                  <div class="entry-top">
+                    <strong class="entry-title">Salwan Public School</strong>
+                    <span class="mono entry-badge">2018 · 75.40%</span>
+                  </div>
+                  <p>Class X, CBSE · Ghaziabad, Uttar Pradesh</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="bg-col">
+              <h3 class="col-title mono">PATENTS &amp; PUBLICATIONS</h3>
+              <div class="entry-list">
+                <article class="entry-row">
+                  <div class="entry-top">
+                    <strong class="entry-title">Indian Patent · App. No. 202611054120</strong>
+                    <span class="mono entry-badge">Published 2026</span>
+                  </div>
+                  <p class="entry-sub">Blockchain-Anchored Incremental Merkle Password Vault System</p>
+                  <p class="entry-meta">
+                    Indian Patent Office · Inventors: Rishi Dhama, Prof. (Dr.) Mohammad Wazid, Saksham Mittal, Prof. (Dr.) Bhaskar Pant
+                  </p>
+                </article>
+
+                <article class="entry-row">
+                  <div class="entry-top">
+                    <strong class="entry-title">Elsevier · Procedia Computer Science</strong>
+                    <span class="mono entry-badge">Published 2026</span>
+                  </div>
+                  <p class="entry-sub">SecureVault: A Zero-Knowledge Password Manager with Blockchain-Anchored Integrity</p>
+                  <p class="entry-meta">
+                    Scopus-indexed · FTNCT’08 · Authors: Rishi Dhama, Saksham Mittal, Mohammad Wazid, Devesh Pratap Singh
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Contact Panel -->
+      <section id="contact" class="section section-contact">
+        <div class="container">
+          <div class="contact-panel spotlight-stage">
+            <div class="contact-headline-col">
+              <span class="mono section-eyebrow">04 / CONTACT</span>
+              <h2>Open to SDE &amp; Full-Stack roles.</h2>
+              <p>
+                Looking for full-time software engineering or full-stack development opportunities. Feel free to reach out.
+              </p>
+
+              <div class="contact-cta-row">
+                <a class="btn btn-primary magnetic" href="mailto:rishidhama26@gmail.com">Email Me ↗</a>
+                <button type="button" class="btn btn-outline copy-trigger" data-copy-email="rishidhama26@gmail.com">
+                  <span class="copy-label">Copy Email</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-links-col">
+              <a href="mailto:rishidhama26@gmail.com" class="contact-item">
+                <span class="mono">EMAIL</span>
+                <strong>rishidhama26@gmail.com</strong>
+              </a>
+              <a href="tel:+917454858404" class="contact-item">
+                <span class="mono">PHONE</span>
+                <strong>+91-7454858404</strong>
+              </a>
+              <a href="https://github.com/rishidhama" target="_blank" rel="noreferrer" class="contact-item">
+                <span class="mono">GITHUB</span>
+                <strong>github.com/rishidhama ↗</strong>
+              </a>
+              <a href="https://www.linkedin.com/in/rishi-dhama" target="_blank" rel="noreferrer" class="contact-item">
+                <span class="mono">LINKEDIN</span>
+                <strong>linkedin.com/in/rishi-dhama ↗</strong>
+              </a>
+              <a href="https://drive.google.com/file/d/1eEFzbAiEMDn8FFcoaCx6jiRzjz9UG2Tx/view?usp=drive_link" target="_blank" rel="noreferrer" class="contact-item">
+                <span class="mono">RESUME</span>
+                <strong>View PDF ↗</strong>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Rishi Dhama</p>
+        <a href="#top" class="mono">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <!-- Command Palette (Ctrl+K) -->
+    <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+      <div class="cmd-dialog" role="dialog" aria-modal="true" aria-labelledby="cmdLabel">
+        <div class="cmd-head">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <label id="cmdLabel" for="cmdInput" class="sr-only">Quick jump search</label>
+          <input id="cmdInput" type="text" placeholder="Jump to section, copy email, or switch theme..." autocomplete="off" />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="cmd-list">
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#work"><span>Projects — SecureVault, FocusFlow, AlgoViz</span><kbd>Go</kbd></button>
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#skills"><span>Skills &amp; Technologies</span><kbd>Go</kbd></button>
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#background"><span>Education &amp; Publications</span><kbd>Go</kbd></button>
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#contact"><span>Contact Details</span><kbd>Go</kbd></button>
+          <button type="button" class="cmd-item" data-cmd="copy"><span>Copy Email (rishidhama26@gmail.com)</span><kbd>Copy</kbd></button>
+          <button type="button" class="cmd-item" data-cmd="theme"><span>Toggle Dark / Light Theme</span><kbd>Theme</kbd></button>
+          <a class="cmd-item" href="https://drive.google.com/file/d/1eEFzbAiEMDn8FFcoaCx6jiRzjz9UG2Tx/view?usp=drive_link" target="_blank" rel="noreferrer"><span>Open Resume PDF</span><kbd>↗</kbd></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+        <div class="lightbox-header">
+          <p id="lightboxCaption"></p>
+          <button type="button" class="icon-btn" id="lightboxClose" aria-label="Close preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+
+    <!-- Subtle Clipboard Toast -->
+    <div class="toast mono" id="toast" role="status" aria-live="polite" hidden>
+      Copied rishidhama26@gmail.com to clipboard
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
