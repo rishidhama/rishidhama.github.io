@@ -6,9 +6,30 @@
     <title>Rishi Dhama — Software Development Engineer</title>
     <meta
       name="description"
-      content="Rishi Dhama — Software Development Engineer building full-stack web applications with React.js, Node.js, Express, MongoDB, and C++."
+      content="Computer Science graduate building full-stack web apps with React.js, Node.js, Express.js, MongoDB, and C++."
     />
     <meta name="theme-color" content="#0a0a0c" id="themeColorMeta" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0c' stroke='%23ffffff' stroke-opacity='.18' stroke-width='2'/%3E%3Ccircle cx='15' cy='18' r='4.5' fill='%233b82f6'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='700' fill='%23f4f4f0'%3ERD%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="canonical" href="https://rishidhama.github.io/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rishi Dhama — Software Development Engineer" />
+    <meta
+      property="og:description"
+      content="Computer Science graduate building full-stack web apps with React.js, Node.js, Express.js, MongoDB, and C++."
+    />
+    <meta property="og:url" content="https://rishidhama.github.io/portfolio/" />
+    <meta property="og:image" content="https://rishidhama.github.io/portfolio/assets/securevault.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rishi Dhama — Software Development Engineer" />
+    <meta
+      name="twitter:description"
+      content="Computer Science graduate building full-stack web apps with React.js, Node.js, Express.js, MongoDB, and C++."
+    />
+    <meta name="twitter:image" content="https://rishidhama.github.io/portfolio/assets/securevault.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -160,7 +181,7 @@
                     <a class="bezel-open mono" href="https://securevault-rishidhama.vercel.app/" target="_blank" rel="noreferrer">Open ↗</a>
                   </div>
                   <div class="fanned-img">
-                    <img src="./assets/securevault.png" alt="SecureVault interface preview" />
+                    <img src="./assets/securevault.png" alt="SecureVault interface preview" fetchpriority="high" />
                   </div>
                 </div>
 
@@ -187,7 +208,15 @@
                 </div>
               </div>
 
-              <div class="hero-index" role="tablist" aria-label="Select application in stack">
+              <div class="stack-bar">
+                <span class="mono stack-hint" id="stackStatus">01 / 03 · SECUREVAULT</span>
+                <div class="stack-nav">
+                  <button type="button" class="stack-step" id="stackPrev" aria-label="Previous project preview">←</button>
+                  <button type="button" class="stack-step" id="stackNext" aria-label="Next project preview">→</button>
+                </div>
+              </div>
+
+              <div class="hero-index" aria-label="Featured applications">
                 <a href="#proj-securevault" class="index-row active" data-stack-pick="0">
                   <span class="index-num mono">01</span>
                   <div class="index-main">
@@ -280,18 +309,18 @@
               </div>
 
               <div class="mode-switch" role="tablist" aria-label="SecureVault details">
-                <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-sv-view="overview">
+                <button type="button" class="mode-tab active" id="sv-tab-overview" role="tab" aria-selected="true" aria-controls="sv-panel-overview" data-sv-view="overview">
                   Overview
                 </button>
-                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-sv-view="metrics">
+                <button type="button" class="mode-tab" id="sv-tab-metrics" role="tab" aria-selected="false" aria-controls="sv-panel-metrics" data-sv-view="metrics" tabindex="-1">
                   Benchmarks
                 </button>
-                <button type="button" class="mode-tab" role="tab" aria-selected="false" data-sv-view="stack">
+                <button type="button" class="mode-tab" id="sv-tab-stack" role="tab" aria-selected="false" aria-controls="sv-panel-stack" data-sv-view="stack" tabindex="-1">
                   System Flow
                 </button>
               </div>
 
-              <div class="mode-panel active" data-sv-panel="overview">
+              <div class="mode-panel active" id="sv-panel-overview" role="tabpanel" aria-labelledby="sv-tab-overview" data-sv-panel="overview">
                 <ul class="showcase-list">
                   <li>
                     Built with <strong>React.js, Node.js, Express.js, MongoDB</strong>, WebAuthn
@@ -308,7 +337,7 @@
                 </ul>
               </div>
 
-              <div class="mode-panel" data-sv-panel="metrics">
+              <div class="mode-panel" id="sv-panel-metrics" role="tabpanel" aria-labelledby="sv-tab-metrics" data-sv-panel="metrics">
                 <div class="metrics-grid">
                   <div class="metric-tile">
                     <strong class="mono">&lt; 2 ms</strong>
@@ -329,7 +358,7 @@
                 </div>
               </div>
 
-              <div class="mode-panel" data-sv-panel="stack">
+              <div class="mode-panel" id="sv-panel-stack" role="tabpanel" aria-labelledby="sv-tab-stack" data-sv-panel="stack">
                 <ol class="flow-list">
                   <li><strong>01 · React Client:</strong> Client-side encryption, WebAuthn biometrics, and JWT auth.</li>
                   <li><strong>02 · Incremental Tree:</strong> Recomputes only O(log N) sibling hashes on updates.</li>

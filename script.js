@@ -104,17 +104,34 @@ if (revealTargets.length && 'IntersectionObserver' in window) {
 const stackStage = document.getElementById('stackStage');
 const stackCards = document.querySelectorAll('[data-stack-card]');
 const stackPicks = document.querySelectorAll('[data-stack-pick]');
+const stackStatus = document.getElementById('stackStatus');
+const stackPrev = document.getElementById('stackPrev');
+const stackNext = document.getElementById('stackNext');
+let currentStackIdx = 0;
 
 function focusStackCard(activeIdx) {
+  const total = stackCards.length;
+  if (!total) return;
+  const normalized = ((activeIdx % total) + total) % total;
+  currentStackIdx = normalized;
+
   stackPicks.forEach((p) => {
-    p.classList.toggle('active', Number(p.getAttribute('data-stack-pick')) === activeIdx);
+    p.classList.toggle('active', Number(p.getAttribute('data-stack-pick')) === normalized);
   });
 
   stackCards.forEach((card) => {
     const idx = Number(card.getAttribute('data-stack-card'));
-    const offset = (idx - activeIdx + stackCards.length) % stackCards.length;
+    const offset = (idx - normalized + total) % total;
     card.setAttribute('data-pos', String(offset));
   });
+
+  if (stackStatus) {
+    const activePick = [...stackPicks].find((p) => Number(p.getAttribute('data-stack-pick')) === normalized);
+    const title = activePick?.querySelector('.index-main strong')?.textContent?.trim().toUpperCase() || '';
+    const num = String(normalized + 1).padStart(2, '0');
+    const padTotal = String(total).padStart(2, '0');
+    stackStatus.textContent = title ? `${num} / ${padTotal} · ${title}` : `${num} / ${padTotal}`;
+  }
 }
 
 stackPicks.forEach((pick) => {
@@ -122,6 +139,25 @@ stackPicks.forEach((pick) => {
   pick.addEventListener('mouseenter', () => focusStackCard(idx));
   pick.addEventListener('focus', () => focusStackCard(idx));
 });
+
+stackCards.forEach((card) => {
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    const pos = Number(card.getAttribute('data-pos'));
+    if (pos === 0) {
+      focusStackCard(currentStackIdx + 1);
+    } else {
+      focusStackCard(Number(card.getAttribute('data-stack-card')));
+    }
+  });
+});
+
+if (stackPrev) {
+  stackPrev.addEventListener('click', () => focusStackCard(currentStackIdx - 1));
+}
+if (stackNext) {
+  stackNext.addEventListener('click', () => focusStackCard(currentStackIdx + 1));
+}
 
 // Subtle 3D tilt parallax on hero stack & showcase windows (desktop pointer only)
 const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -201,21 +237,38 @@ if (menuToggle && nav) {
   });
 }
 
-// SecureVault inline detail tabs
-const svTabs = document.querySelectorAll('[data-sv-view]');
+// SecureVault inline detail tabs with keyboard arrow support
+const svTabs = [...document.querySelectorAll('[data-sv-view]')];
 const svPanels = document.querySelectorAll('[data-sv-panel]');
 
-svTabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    const view = tab.getAttribute('data-sv-view');
-    svTabs.forEach((t) => {
-      const active = t === tab;
-      t.classList.toggle('active', active);
-      t.setAttribute('aria-selected', String(active));
-    });
-    svPanels.forEach((panel) => {
-      panel.classList.toggle('active', panel.getAttribute('data-sv-panel') === view);
-    });
+function activateSvTab(tab, moveFocus = false) {
+  const view = tab.getAttribute('data-sv-view');
+  svTabs.forEach((t) => {
+    const active = t === tab;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', String(active));
+    t.setAttribute('tabindex', active ? '0' : '-1');
+  });
+  svPanels.forEach((panel) => {
+    panel.classList.toggle('active', panel.getAttribute('data-sv-panel') === view);
+  });
+  if (moveFocus) tab.focus();
+}
+
+svTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activateSvTab(tab, false));
+  tab.addEventListener('keydown', (e) => {
+    if (!svTabs.length) return;
+    let nextIdx = null;
+    if (e.key === 'ArrowRight') nextIdx = (index + 1) % svTabs.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + svTabs.length) % svTabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = svTabs.length - 1;
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      activateSvTab(svTabs[nextIdx], true);
+    }
   });
 });
 
@@ -272,28 +325,84 @@ document.querySelectorAll('.copy-trigger').forEach((btn) => {
   });
 });
 
-// Command Palette
+// Command Palette & Lightbox shared scroll lock + focus restoration
 const cmdTrigger = document.getElementById('cmdTrigger');
 const cmdBackdrop = document.getElementById('cmdBackdrop');
 const cmdInput = document.getElementById('cmdInput');
-const cmdItems = document.querySelectorAll('.cmd-item');
+const cmdItems = [...document.querySelectorAll('.cmd-item')];
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
+
+let lastCmdFocus = null;
+let activeCmdIndex = 0;
+let lastLightboxTrigger = null;
+
+function syncModalLock() {
+  const open = Boolean((cmdBackdrop && !cmdBackdrop.hidden) || (lightbox && !lightbox.hidden));
+  document.body.classList.toggle('modal-open', open);
+}
+
+function getVisibleCmdItems() {
+  return cmdItems.filter((item) => !item.hidden);
+}
+
+function setCmdActive(index) {
+  const visible = getVisibleCmdItems();
+  cmdItems.forEach((item) => item.classList.remove('is-selected'));
+  if (!visible.length) {
+    activeCmdIndex = -1;
+    return;
+  }
+  activeCmdIndex = ((index % visible.length) + visible.length) % visible.length;
+  const target = visible[activeCmdIndex];
+  target.classList.add('is-selected');
+  target.scrollIntoView({ block: 'nearest' });
+}
 
 function openCmd() {
   if (!cmdBackdrop || !cmdInput) return;
+  lastCmdFocus = document.activeElement;
   cmdBackdrop.hidden = false;
+  syncModalLock();
   cmdInput.value = '';
   cmdItems.forEach((item) => (item.hidden = false));
+  setCmdActive(0);
   cmdInput.focus();
 }
 
-function closeCmd() {
-  if (cmdBackdrop) cmdBackdrop.hidden = true;
+function closeCmd(restoreFocus = true) {
+  if (!cmdBackdrop || cmdBackdrop.hidden) return;
+  cmdBackdrop.hidden = true;
+  syncModalLock();
+  if (restoreFocus && lastCmdFocus && typeof lastCmdFocus.focus === 'function') {
+    lastCmdFocus.focus();
+  }
+  lastCmdFocus = null;
 }
 
 if (cmdTrigger && cmdBackdrop && cmdInput) {
   cmdTrigger.addEventListener('click', openCmd);
   cmdBackdrop.addEventListener('click', (e) => {
-    if (e.target === cmdBackdrop) closeCmd();
+    if (e.target === cmdBackdrop) closeCmd(true);
+  });
+
+  cmdBackdrop.addEventListener('keydown', (e) => {
+    if (cmdBackdrop.hidden) return;
+    const visible = getVisibleCmdItems();
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setCmdActive(activeCmdIndex + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setCmdActive(activeCmdIndex - 1);
+    } else if (e.key === 'Enter' && visible.length && activeCmdIndex >= 0) {
+      if (document.activeElement === cmdInput) {
+        e.preventDefault();
+        visible[activeCmdIndex].click();
+      }
+    }
   });
 
   cmdInput.addEventListener('input', () => {
@@ -301,48 +410,55 @@ if (cmdTrigger && cmdBackdrop && cmdInput) {
     cmdItems.forEach((item) => {
       item.hidden = q.length > 0 && !item.textContent.toLowerCase().includes(q);
     });
+    setCmdActive(0);
   });
 
   cmdItems.forEach((item) => {
+    item.addEventListener('mouseenter', () => {
+      const idx = getVisibleCmdItems().indexOf(item);
+      if (idx >= 0) setCmdActive(idx);
+    });
+
     item.addEventListener('click', async () => {
       const cmd = item.getAttribute('data-cmd');
       if (cmd === 'scroll') {
         const target = document.querySelector(item.getAttribute('data-target'));
-        closeCmd();
+        closeCmd(false);
         if (target) target.scrollIntoView({ behavior: 'smooth' });
       } else if (cmd === 'copy') {
         const ok = await copyText('rishidhama26@gmail.com');
         if (ok) showToast('Copied rishidhama26@gmail.com to clipboard');
-        closeCmd();
+        closeCmd(true);
       } else if (cmd === 'theme') {
         toggleTheme();
-        closeCmd();
+        closeCmd(true);
       } else {
-        closeCmd();
+        closeCmd(false);
       }
     });
   });
 }
 
-// Lightbox
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const lightboxCaption = document.getElementById('lightboxCaption');
-const lightboxClose = document.getElementById('lightboxClose');
-
 function closeLightbox() {
-  if (!lightbox) return;
+  if (!lightbox || lightbox.hidden) return;
   lightbox.hidden = true;
   if (lightboxImg) lightboxImg.src = '';
+  syncModalLock();
+  if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+    lastLightboxTrigger.focus();
+  }
+  lastLightboxTrigger = null;
 }
 
 document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
   btn.addEventListener('click', () => {
     if (!lightbox || !lightboxImg || !lightboxCaption) return;
+    lastLightboxTrigger = btn;
     lightboxImg.src = btn.getAttribute('data-lightbox-src') || '';
     lightboxImg.alt = btn.getAttribute('data-lightbox-alt') || '';
     lightboxCaption.textContent = btn.getAttribute('data-lightbox-alt') || '';
     lightbox.hidden = false;
+    syncModalLock();
     if (lightboxClose) lightboxClose.focus();
   });
 });
@@ -358,10 +474,10 @@ document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     if (cmdBackdrop && cmdBackdrop.hidden) openCmd();
-    else closeCmd();
+    else closeCmd(true);
   } else if (e.key === 'Escape') {
     closeMenu();
-    closeCmd();
+    closeCmd(true);
     closeLightbox();
   }
 });
