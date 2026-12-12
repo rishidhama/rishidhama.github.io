@@ -82,7 +82,7 @@ if (sections.length && navLinks.length && 'IntersectionObserver' in window) {
 }
 
 // Smooth reveal
-const revealTargets = document.querySelectorAll('.showcase, .stack-line, .bg-col');
+const revealTargets = document.querySelectorAll('.showcase, .stack-line, .entry-row');
 if (revealTargets.length && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(
     (entries) => {
