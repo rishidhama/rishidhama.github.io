@@ -1124,6 +1124,52 @@ html[data-theme='light'] .tone-cobalt {
   color: var(--text-secondary);
 }
 
+/* Additional Shipped Work */
+.more-work {
+  margin-top: 72px;
+}
+
+.more-work-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.col-label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.more-work-all {
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+
+.more-work-all:hover {
+  color: var(--accent-text);
+}
+
+.more-project-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.proof-inline {
+  font-size: 11.5px;
+  color: var(--accent-text);
+}
+
+.more-pills {
+  margin-top: 12px;
+}
+
 /* Marquee */
 .marquee-wrap {
   overflow: hidden;

@@ -344,6 +344,23 @@ function syncModalLock() {
   document.body.classList.toggle('modal-open', open);
 }
 
+function trapDialogFocus(container, e) {
+  if (!container || e.key !== 'Tab') return;
+  const focusable = [
+    ...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+  ].filter((el) => !el.hidden && el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (e.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 function getVisibleCmdItems() {
   return cmdItems.filter((item) => !item.hidden);
 }
@@ -390,6 +407,10 @@ if (cmdTrigger && cmdBackdrop && cmdInput) {
 
   cmdBackdrop.addEventListener('keydown', (e) => {
     if (cmdBackdrop.hidden) return;
+    if (e.key === 'Tab') {
+      trapDialogFocus(cmdBackdrop, e);
+      return;
+    }
     const visible = getVisibleCmdItems();
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -467,6 +488,11 @@ if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
 if (lightbox) {
   lightbox.addEventListener('click', (e) => {
     if (e.target === lightbox) closeLightbox();
+  });
+  lightbox.addEventListener('keydown', (e) => {
+    if (!lightbox.hidden && e.key === 'Tab') {
+      trapDialogFocus(lightbox, e);
+    }
   });
 }
 
